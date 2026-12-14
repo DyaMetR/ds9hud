@@ -3,14 +3,14 @@
   Deep Space Nine
     THE FALLEN
  Heads Up Display
-	Version 3.0.3
-     29/10/19
+	Version 3.0.5
+     14/12/26
 
 By DyaMetR
 ]]-----------------
 
 DS9HUD = {};
-DS9HUD.Version = "3.0.4";
+DS9HUD.Version = "3.0.5";
 
 --[[
   METHODS

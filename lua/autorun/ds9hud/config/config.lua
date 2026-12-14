@@ -42,39 +42,34 @@ if CLIENT then
   end
 
   --[[
-    Client only options
-  ]]
-  local function clientOptions( panel )
-  	panel:ClearControls();
-
-    panel:AddControl( "CheckBox", {
-      Label = "Enabled",
-      Command = "ds9hud_enabled",
-      }
-    );
-
-    panel:AddControl( "CheckBox", {
-      Label = "Use weapon names instead of icons",
-      Command = "ds9hud_weapon_names",
-      }
-    );
-
-    panel:AddControl( "CheckBox", {
-      Label = "Show clip ammunition separately",
-      Command = "ds9hud_clip",
-      }
-    );
-
-    -- Credits
-    panel:AddControl( "Label",  { Text = ""});
-    panel:AddControl( "Label",  { Text = "Version " .. DS9HUD.Version});
-  end
-
-  --[[
     Add options to the Q menu
   ]]
-  local function menuCreation()
-  	spawnmenu.AddToolMenuOption( "Options", "DyaMetR", "ds9hud", "DS9: The Fallen HUD", "", "", clientOptions );
-  end
-  hook.Add( "PopulateToolMenu", "ds9hud_menu", menuCreation );
+  hook.Add( "PopulateToolMenu", "ds9hud_menu", function()
+      spawnmenu.AddToolMenuOption( "Utilities", "DS9 HUD", "ds9hud", "#spawnmenu.utilities.settings", "", "", function( panel )
+          panel:ClearControls();
+
+           panel:AddControl( "CheckBox", {
+             Label = "Enabled",
+             Command = "ds9hud_enabled",
+             }
+           );
+
+           panel:AddControl( "CheckBox", {
+             Label = "Use weapon names instead of icons",
+             Command = "ds9hud_weapon_names",
+             }
+           );
+
+           panel:AddControl( "CheckBox", {
+             Label = "Show clip ammunition separately",
+             Command = "ds9hud_clip",
+             }
+           );
+
+           -- Credits
+           panel:AddControl( "Label",  { Text = "" });
+           panel:AddControl( "Label",  { Text = "by DyaMetR" });
+           panel:AddControl( "Label",  { Text = "Version " .. DS9HUD.Version });
+      end );
+  end );
 end

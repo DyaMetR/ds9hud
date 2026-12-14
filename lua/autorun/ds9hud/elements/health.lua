@@ -42,12 +42,12 @@ if CLIENT then
     if (tick) then
       if (not flashed and damaged) then
         if (anim < 1) then
-          anim = math.min(anim + 0.03, 1);
+          anim = math.min(anim + FrameTime() * 4, 1);
         else
           flashed = true;
         end
       else
-        anim = math.max(anim - 0.03, 0);
+        anim = math.max(anim - FrameTime() * 4, 0);
         if (anim <= 0) then flashed = false; end
         if (hp >= 10) then damaged = false; end
       end
